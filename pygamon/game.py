@@ -1,7 +1,7 @@
 import pygame
 import pytmx
 import pyscroll
-
+from player import Player
 class Game:
     def __init__(self):
         #creer la fenetre du jeu
@@ -13,9 +13,13 @@ class Game:
         tmx_data = pytmx.util_pygame.load_pygame("carte.tmx")
         map_data = pyscroll.data.TiledMapData(tmx_data)
         map_layer = pyscroll.orthographic.BufferedRenderer(map_data, self.screen.get_size())
+        #generer un joueur
+        self.player = Player()
+        
+        
         #dessiner le group de calques
         self.group = pyscroll.PyscrollGroup(map_layer=map_layer, default_layer=1)
-    
+        self.group.add(self.player)
     def run(self):
         #boucle du jeu
         running = True
