@@ -2,8 +2,11 @@ import pygame
 import sys
 
 pygame.init()
-screen = pygame.display.set_mode((400, 400))
-clock = pygame.time.Clock()
+class Game:
+    def __init__(self):
+    
+        screen = pygame.display.set_mode((400, 400))
+        clock = pygame.time.Clock()
 
 # Position de départ du carré
 x, y = 200, 200
