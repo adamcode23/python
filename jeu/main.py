@@ -1,5 +1,6 @@
 import pygame
 pygame.init()
+#creer une seconde classe qui va representer notre jeu
 #creer une prmiere classe qui va representer notre joueur 
 class Player(pygame.sprite.Sprite):
     def __init__(self):#ca permet de inisialycer et garcher les caracteristique par defaux de notre joueur
@@ -9,7 +10,9 @@ class Player(pygame.sprite.Sprite):
         self.attack = 10 # degat du joueur
         self.velocity = 5 # vitesse du joueur
         self.image = pygame.image.load("jeu/player.png") # image du joueur
-        self.rect = self.image.get_rect() # rectangle de l'image du joueur pour pouvoir le deplacer
+        self.rect = self.image.get_rect() # rectangle de l'image du joueur pour pouvoir le deplacer et cest sa hitbox
+        self.rect.x = 400 # position x du joueur
+        self.rect.y = 500 # position y du joueur
 #generer la fenetre de notre jeu
 pygame.display.set_caption("comet fall game")
 screen = pygame.display.set_mode((1080, 720))
